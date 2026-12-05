@@ -155,6 +155,9 @@
                   modelSelectionSettings: true   # DSH ≤0.2.1 的旧名
                   modelSelection: true           # DSH ≥0.2.2：能不能选模型
                   modelDiscovery: true           # DSH ≥0.2.2：能不能列可选模型
+                  # 本机 fork：让父代理能在 agent_preset 枚举里选择子级预设（lean-v3 / 学习模式）。
+                  # 省略时子级继承父方预设；不要加到 fork/codex/claude 行，那些提供方不支持独立预设。
+                  allowedAgentPresets: [flash-lean-ptc-v3, learning]
               - id: tool-subagent-fork
                 name: '@deepseek-ai/dsh-tool-subagent'
                 config:
@@ -316,6 +319,9 @@
                   modelSelectionSettings: true   # DSH ≤0.2.1 的旧名
                   modelSelection: true           # DSH ≥0.2.2：能不能选模型
                   modelDiscovery: true           # DSH ≥0.2.2：能不能列可选模型
+                  # 本机 fork：让父代理能在 agent_preset 枚举里选择子级预设（lean-v3 / 学习模式）。
+                  # 省略时子级继承父方预设；不要加到 fork/codex/claude 行，那些提供方不支持独立预设。
+                  allowedAgentPresets: [flash-lean-ptc-v3, learning]
               - id: tool-subagent-fork
                 name: '@deepseek-ai/dsh-tool-subagent'
                 config:
