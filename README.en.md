@@ -200,7 +200,7 @@ Through the real DSH tool pipeline (`fl_bash` warm standby hits as low as **3 ms
 
 | Mechanism | When It Acts | Setting | Effect |
 |---|---|---|---|
-| **Turn compaction** | Stored context grows large | `thresholdRatio: 0.25`, `retainTokens: 20000` (default: 0.8) | Replaces old history with summaries earlier in long sessions |
+| **Turn compaction** | Stored context grows large | `thresholdRatio: 0.5`, `retainTokens: 40000` (default: 0.8) | Compacts later: compaction is costly and lossy, so later beats earlier |
 | **Output trimming** | Tool result enters context | Threshold 8192, keeps first 4096 / last 1024 chars | Prevents one huge tool output from blowing context |
 | **Disabled plugins** | System prompt assembly | 6 rarely used plugins set to `disabled: true` | Drops fixed tool schema overhead |
 | **Behavioral rules** | Every model step | `lean-v3` (13 rules) / `balance` (3 rules) | Encourages cheap probes, batched calls, incremental edits, single-pass delivery |

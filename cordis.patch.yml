@@ -123,12 +123,13 @@
               - id: compaction-basic
                 name: '@deepseek-ai/dsh-compaction-basic'
                 # FLASH TUNING: 该路由声明 1,000,000 窗口，dsh 默认 0.8 要到 800k 才压缩。
-                # 本预设取 0.25（250k 触发）/ 保留 20000 近期轮次。2026-11-09 实测：109 个运行
-                # 的上下文峰值中位 20k、p90 34k、最大 126k —— 250k 从未触发，这颗旋钮目前是
-                # 安全网而不是降本手段；真正压上下文的是 tool-result-pruner。
+# 本预设取 0.5（500k 触发）/ 保留 40000 近期轮次。0.25 的教训：2026-12 一条 34 轮学习会话峰值
+# 262k、触发 4 次压缩；每次摘要调用前缀缓存只命中 4.7%，近乎全量重算约 27 万 fresh token；
+# 抽检 5 条事实有 3 条在最终上下文里彻底消失。压缩又贵又不可逆 —— 宁晚勿早。
+# 真正压上下文的仍是 tool-result-pruner，阈值只是最后的安全网。
                 config:
-                  thresholdRatio: 0.25
-                  retainTokens: 20000
+                  thresholdRatio: 0.5
+                  retainTokens: 40000
                   compactionRetries: 1
                   auto: true
               - id: command-compact
@@ -155,8 +156,6 @@
                   modelSelectionSettings: true   # DSH ≤0.2.1 的旧名
                   modelSelection: true           # DSH ≥0.2.2：能不能选模型
                   modelDiscovery: true           # DSH ≥0.2.2：能不能列可选模型
-                  # 本机 fork：让父代理能在 agent_preset 枚举里选择子级预设（lean-v3 / 学习模式）。
-                  # 省略时子级继承父方预设；不要加到 fork/codex/claude 行，那些提供方不支持独立预设。
                   allowedAgentPresets: [flash-lean-ptc-v3, learning]
               - id: tool-subagent-fork
                 name: '@deepseek-ai/dsh-tool-subagent'
@@ -319,8 +318,6 @@
                   modelSelectionSettings: true   # DSH ≤0.2.1 的旧名
                   modelSelection: true           # DSH ≥0.2.2：能不能选模型
                   modelDiscovery: true           # DSH ≥0.2.2：能不能列可选模型
-                  # 本机 fork：让父代理能在 agent_preset 枚举里选择子级预设（lean-v3 / 学习模式）。
-                  # 省略时子级继承父方预设；不要加到 fork/codex/claude 行，那些提供方不支持独立预设。
                   allowedAgentPresets: [flash-lean-ptc-v3, learning]
               - id: tool-subagent-fork
                 name: '@deepseek-ai/dsh-tool-subagent'

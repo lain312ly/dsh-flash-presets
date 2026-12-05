@@ -41,7 +41,7 @@ const requireAll = ARGV.includes('--all');
 
 const EXPECT = {
   // 发行包里只有这两个预设（0.2.9 起收窄：v1/v2/v3b/v3e 一律不随包发行）
-  'flash-lean-ptc-v3': { rules: 13, ptc: true, order: 27, legacy: false, thr: '0.25', retain: '20000' },
+  'flash-lean-ptc-v3': { rules: 13, ptc: true, order: 27, legacy: false, thr: '0.5', retain: '40000' },
   'flash-lean-ptc-v3-balance': { rules: 3, ptc: true, order: 26, legacy: false, thr: '0.25', retain: '20000' },
 };
 const BEGIN = '# >>> dsh-flash-presets: managed block (0.1.7+ plugin-row presets) >>>';

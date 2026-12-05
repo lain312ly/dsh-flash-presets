@@ -84,7 +84,7 @@ console.log('js-yaml: ' + found.from);
 const EXPECT = {
   'flash-lean-ptc-v3.patch.yml': {
     preset: 'flash-lean-ptc-v3', order: 27, rules: 13, ptcRow: true,
-    thresholdRatio: 0.25, retainTokens: 20000, compactionRetries: 1,
+    thresholdRatio: 0.5, retainTokens: 40000, compactionRetries: 1,
   },
   'flash-lean-ptc-v3-balance.patch.yml': {
     preset: 'flash-lean-ptc-v3-balance', order: 26, rules: 3, ptcRow: true,
